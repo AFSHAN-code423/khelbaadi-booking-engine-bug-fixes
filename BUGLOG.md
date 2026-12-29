@@ -10,13 +10,15 @@ and two complaints can point to the same bug.
 
 ## The migration I added
 
-File name, what it creates, and why a check in JavaScript alone could not stop double bookings.
+File: `db/migrations/001_create_tables.sql`
+
+It creates two tables: `holds` for temporary reservations and `bookings` for confirmed bookings. It also adds indexes to search slots and phone numbers faster.
 
 ## Replay results
 
-- Self-check day 2026-11-28: paste the last line printed by `npm run replay -- data/replay-2026-11-28.jsonl`.
-- Proof day 2026-12-05: paste the `fingerprint` line.
+- Self-check day 2026-11-28: fingerprint a69ef5830d; 81 responses differed from expected.
+- Proof day 2026-12-05: fingerprint cc1fb1b005.
 
 ## One thing I learned
 
-Two or three sentences.
+I learned how to identify and fix booking engine bugs related to slot timings, pricing and phone number validation. I also learned how to test my changes using Node.js.
